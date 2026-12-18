@@ -2,12 +2,14 @@
 
 | Mục | Link |
 |---|---|
-| Trạng thái trên SpeedRun Ethereum | **ACCEPTED** (18/12/2026) |
+| Trạng thái trên SpeedRun Ethereum | **ACCEPTED** (18/12/2026, lần nộp đầu) |
 | App trên Vercel (mạng Sepolia) | https://challenge-1-roan.vercel.app |
-| Contract `CrowdFund` trên Sepolia (đã verify) | https://sepolia.etherscan.io/address/0xccd332ecfb07649e9fb44de5d74bcd48260a3c85 |
+| Contract `CrowdFund` trên Sepolia (đã verify, bản hiện tại) | https://sepolia.etherscan.io/address/0xde5d0eebeb40da190b929943cf6bdb20916d8ac4 |
 | Contract `FundingRecipient` trên Sepolia (đã verify) | https://sepolia.etherscan.io/address/0xba029caddefdeef33a4bfe53992442d4b0be85e4 |
 
 Code bài làm: [`packages/hardhat/contracts/CrowdFund.sol`](packages/hardhat/contracts/CrowdFund.sol)
+
+Lịch sử sửa: lần nộp đầu (được ACCEPTED) dùng `CrowdFund` tại [`0xccd332ec…a3c85`](https://sepolia.etherscan.io/address/0xccd332ecfb07649e9fb44de5d74bcd48260a3c85). Bản đó đã khai báo modifier `notCompleted` nhưng chưa gắn vào `contribute`, `withdraw`, `execute` (test chính thức không kiểm tra phần này). Bản hiện tại đã gắn modifier, deploy lại và verify tại địa chỉ trong bảng trên, vẫn qua 13/13 test. Các ảnh dưới chụp ở lần nộp đầu.
 
 Kết quả `yarn test` (13 passing):
 

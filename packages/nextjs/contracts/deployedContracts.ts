@@ -177,7 +177,7 @@ const deployedContracts = {
   },
   11155111: {
     CrowdFund: {
-      address: "0xccd332ecfb07649e9fb44de5d74bcd48260a3c85",
+      address: "0xde5d0eebeb40da190b929943cf6bdb20916d8ac4",
       abi: [
         {
           inputs: [
@@ -362,7 +362,7 @@ const deployedContracts = {
         },
       ],
       inheritedFunctions: {},
-      deployedOnBlock: 12361488,
+      deployedOnBlock: 12361892,
     },
     FundingRecipient: {
       address: "0xba029caddefdeef33a4bfe53992442d4b0be85e4",

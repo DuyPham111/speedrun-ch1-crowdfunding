@@ -20,7 +20,7 @@ contract CrowdFund {
 
     FundingRecipient public fundingRecipient;
     mapping(address => uint256) public balances;
-    bool public openToWithdraw; 
+    bool public openToWithdraw;
     uint256 public deadline = block.timestamp + 2 hours;
     uint256 public constant threshold = 1 ether;
 
@@ -29,7 +29,6 @@ contract CrowdFund {
     ////////////////
 
     event Contribution(address, uint256);
-
 
     ///////////////////
     /// Modifiers /////
@@ -52,29 +51,29 @@ contract CrowdFund {
     /// Functions /////
     ///////////////////
 
-    function contribute() public payable {
-        balances[msg.sender] += msg.value;       
+    function contribute() public payable notCompleted {
+        balances[msg.sender] += msg.value;
         emit Contribution(msg.sender, msg.value);
     }
 
-    function withdraw() public {
-        if (!openToWithdraw) revert NotOpenToWithdraw(); // ← mới
+    function withdraw() public notCompleted {
+        if (!openToWithdraw) revert NotOpenToWithdraw();
 
-        uint256 balance = balances[msg.sender]; // ← mới
-        balances[msg.sender] = 0;               // ← mới
+        uint256 balance = balances[msg.sender];
+        balances[msg.sender] = 0;
 
-        (bool success, ) = msg.sender.call{value: balance}("");           // ← mới
-        if (!success) revert WithdrawTransferFailed(msg.sender, balance); // ← mới
+        (bool success, ) = msg.sender.call{value: balance}("");
+        if (!success) revert WithdrawTransferFailed(msg.sender, balance);
     }
 
-    function execute() public {
-        if (block.timestamp <= deadline) revert TooEarly(deadline, block.timestamp); 
+    function execute() public notCompleted {
+        if (block.timestamp <= deadline) revert TooEarly(deadline, block.timestamp);
 
-        if (address(this).balance >= threshold) {                      // ← mới
-            fundingRecipient.complete{value: address(this).balance}(); // ← mới
-        } else {                                                       // ← mới
-            openToWithdraw = true;                                     // ← mới
-        }           
+        if (address(this).balance >= threshold) {
+            fundingRecipient.complete{value: address(this).balance}();
+        } else {
+            openToWithdraw = true;
+        }
     }
 
     receive() external payable {
@@ -86,6 +85,6 @@ contract CrowdFund {
     ////////////////////////
 
     function timeLeft() public view returns (uint256) {
-        return deadline > block.timestamp ? deadline - block.timestamp : 0; 
+        return deadline > block.timestamp ? deadline - block.timestamp : 0;
     }
 }
