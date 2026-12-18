@@ -9,25 +9,34 @@ contract CrowdFund {
     /// Errors //////
     /////////////////
 
-    // Errors go here...
+    error NotOpenToWithdraw();
+    error WithdrawTransferFailed(address to, uint256 amount);
+    error TooEarly(uint256 deadline, uint256 currentTimestamp);
+    error AlreadyCompleted();
 
     //////////////////////
     /// State Variables //
     //////////////////////
 
     FundingRecipient public fundingRecipient;
+    mapping(address => uint256) public balances;
+    bool public openToWithdraw; 
+    uint256 public deadline = block.timestamp + 2 hours;
+    uint256 public constant threshold = 1 ether;
 
     ////////////////
     /// Events /////
     ////////////////
 
-    // Events go here...
+    event Contribution(address, uint256);
+
 
     ///////////////////
     /// Modifiers /////
     ///////////////////
 
     modifier notCompleted() {
+        if (fundingRecipient.completed()) revert AlreadyCompleted();
         _;
     }
 
@@ -43,19 +52,40 @@ contract CrowdFund {
     /// Functions /////
     ///////////////////
 
-    function contribute() public payable {}
+    function contribute() public payable {
+        balances[msg.sender] += msg.value;       
+        emit Contribution(msg.sender, msg.value);
+    }
 
-    function withdraw() public {}
+    function withdraw() public {
+        if (!openToWithdraw) revert NotOpenToWithdraw(); // ← mới
 
-    function execute() public {}
+        uint256 balance = balances[msg.sender]; // ← mới
+        balances[msg.sender] = 0;               // ← mới
 
-    receive() external payable {}
+        (bool success, ) = msg.sender.call{value: balance}("");           // ← mới
+        if (!success) revert WithdrawTransferFailed(msg.sender, balance); // ← mới
+    }
+
+    function execute() public {
+        if (block.timestamp <= deadline) revert TooEarly(deadline, block.timestamp); 
+
+        if (address(this).balance >= threshold) {                      // ← mới
+            fundingRecipient.complete{value: address(this).balance}(); // ← mới
+        } else {                                                       // ← mới
+            openToWithdraw = true;                                     // ← mới
+        }           
+    }
+
+    receive() external payable {
+        contribute();
+    }
 
     ////////////////////////
     /// View Functions /////
     ////////////////////////
 
     function timeLeft() public view returns (uint256) {
-        return 0;
+        return deadline > block.timestamp ? deadline - block.timestamp : 0; 
     }
 }

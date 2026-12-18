@@ -1,3 +1,26 @@
+# SpeedRun Ethereum · Challenge 1: Crowdfunding
+
+| Mục | Link |
+|---|---|
+| Trạng thái trên SpeedRun Ethereum | **ACCEPTED** (18/12/2026) |
+| App trên Vercel (mạng Sepolia) | https://challenge-1-roan.vercel.app |
+| Contract `CrowdFund` trên Sepolia (đã verify) | https://sepolia.etherscan.io/address/0xccd332ecfb07649e9fb44de5d74bcd48260a3c85 |
+| Contract `FundingRecipient` trên Sepolia (đã verify) | https://sepolia.etherscan.io/address/0xba029caddefdeef33a4bfe53992442d4b0be85e4 |
+
+Code bài làm: [`packages/hardhat/contracts/CrowdFund.sol`](packages/hardhat/contracts/CrowdFund.sol)
+
+Kết quả `yarn test` (13 passing):
+
+![yarn test](docs/ch1-yarn-test-1.png)
+
+![gas report](docs/ch1-yarn-test-2.png)
+
+Trạng thái bài nộp trên SpeedRun Ethereum:
+
+![submission accepted](docs/ch1-submission-accepted.png)
+
+---
+
 # 🏗 Scaffold-ETH 2
 
 <h4 align="center">
